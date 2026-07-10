@@ -1,0 +1,23 @@
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: creatoros-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    volumes:
+      - ${HOME_DIR}/.n8n:/home/node/.n8n
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: creatoros-open-webui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    environment:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    volumes:
+      - open-webui:/app/backend/data
+
+volumes:
+  open-webui:
