@@ -1,14 +1,18 @@
 from fastapi import APIRouter
-from app.agents.script_writer import generate_script
+from app.pipelines.project_pipeline import build_project
 
-router = APIRouter(prefix="/pipeline", tags=["pipeline"])
+router = APIRouter(
+    prefix="/pipeline",
+    tags=["pipeline"]
+)
+
 
 @router.get("/")
 def create_content(topic: str):
-    script = generate_script(topic)
+
+    project = build_project(topic)
 
     return {
-        "topic": topic,
-        "script": script,
-        "status": "created"
+        "status": "completed",
+        "project": project
     }

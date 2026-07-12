@@ -1,0 +1,3 @@
+# CreatorOS Changelog
+
+Generated automatically.

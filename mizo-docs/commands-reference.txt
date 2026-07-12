@@ -1,0 +1,214 @@
+# CreatorOS Command Reference
+
+Last Updated: 2026-07-12
+
+---
+
+## Start Backend
+
+CMD Description:
+Start FastAPI backend with auto reload.
+
+CMD to run:
+cd /Users/niteshk/Desktop/CreatorOS-003/backend
+source .venv/bin/activate
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+---
+
+## Start ComfyUI
+
+CMD Description:
+Launch ComfyUI server for image generation.
+
+CMD to run:
+cd /Users/niteshk/Desktop/CreatorOS-003/services/ComfyUI
+python main.py
+
+---
+
+## Test Backend
+
+CMD Description:
+Verify backend is running.
+
+CMD to run:
+curl http://127.0.0.1:8000/
+
+Expected:
+{"status":"running"}
+
+---
+
+## Test Image Generation
+
+CMD Description:
+Generate one image through CreatorOS.
+
+CMD to run:
+curl "http://127.0.0.1:8000/image/?prompt=A%20cinematic%20portrait"
+
+---
+
+## Test Research
+
+CMD Description:
+Run research agent.
+
+CMD to run:
+curl "http://127.0.0.1:8000/research/?topic=Artificial%20Intelligence"
+
+---
+
+## Test Script
+
+CMD Description:
+Generate script.
+
+CMD to run:
+curl "http://127.0.0.1:8000/script/?topic=Artificial%20Intelligence"
+
+---
+
+## Test Scene Planner
+
+CMD Description:
+Generate scenes.
+
+CMD to run:
+curl "http://127.0.0.1:8000/scenes/?script=Artificial%20Intelligence%20is%20changing%20fitness."
+
+---
+
+## Run Full Pipeline
+
+CMD Description:
+Generate complete project.
+
+CMD to run:
+curl "http://127.0.0.1:8000/pipeline/?topic=Artificial%20Intelligence"
+
+---
+
+## Check Backend Port
+
+CMD Description:
+Verify FastAPI is listening.
+
+CMD to run:
+lsof -iTCP:8000 -sTCP:LISTEN
+
+---
+
+## Check ComfyUI Port
+
+CMD Description:
+Verify ComfyUI is listening.
+
+CMD to run:
+lsof -iTCP:8188 -sTCP:LISTEN
+
+---
+
+## Check ComfyUI API
+
+CMD Description:
+Verify ComfyUI API responds.
+
+CMD to run:
+curl http://127.0.0.1:8188/system_stats
+
+---
+
+## Show Project Tree
+
+CMD Description:
+Quick overview of backend.
+
+CMD to run:
+find backend/app -maxdepth 3 -type f | sort
+
+---
+
+## Show Workflows
+
+CMD Description:
+List available workflows.
+
+CMD to run:
+ls backend/app/workflows
+
+---
+
+## Show Storage
+
+CMD Description:
+List storage assets.
+
+CMD to run:
+find backend/storage -maxdepth 3 -type f
+
+---
+
+## Show Config
+
+CMD Description:
+Display all runtime configuration.
+
+CMD to run:
+cat backend/storage/config/workflow.json
+cat backend/storage/config/model.json
+cat backend/storage/config/generation.json
+cat backend/storage/config/project.json
+cat backend/storage/config/reference_image.json
+cat backend/storage/config/lora.json
+
+---
+
+## Monitor Backend Logs
+
+CMD Description:
+Run backend in foreground to inspect errors.
+
+CMD to run:
+cd backend
+source .venv/bin/activate
+uvicorn app.main:app --reload
+
+---
+
+## Find Python Entry Points
+
+CMD Description:
+Locate FastAPI application.
+
+CMD to run:
+find backend -name "main.py"
+
+---
+
+## Check Git Status
+
+CMD Description:
+View modified files.
+
+CMD to run:
+git status
+
+---
+
+## AI Troubleshooting Workflow
+
+CMD Description:
+Recommended debugging order.
+
+CMD to run:
+
+1. Check backend (8000)
+2. Check ComfyUI (8188)
+3. Test /image
+4. Test /script
+5. Test /scenes
+6. Test /pipeline
+7. Inspect backend logs
+8. Inspect ComfyUI logs

@@ -1,0 +1,48 @@
+import json
+from pathlib import Path
+
+
+BASE = Path("storage/config")
+NICHE_DIR = Path("storage/niches")
+
+
+def load_json(path):
+
+    return json.loads(
+        Path(path).read_text()
+    )
+
+
+def load_character():
+
+    return load_json(
+        BASE / "character.json"
+    )
+
+
+def load_project():
+
+    return load_json(
+        BASE / "project.json"
+    )
+
+
+def load_active_niche():
+
+    project = load_project()
+
+    niche_name = project.get(
+        "active_niche",
+        "fitness_lifestyle"
+    )
+
+    return load_json(
+        NICHE_DIR / f"{niche_name}.json"
+    )
+
+
+def load_generation():
+
+    return load_json(
+        BASE / "generation.json"
+    )
